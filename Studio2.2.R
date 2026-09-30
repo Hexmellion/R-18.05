@@ -97,5 +97,53 @@ studio2_problem_2b = function() {
 
 
 
+
+
+
+# 2c. Is it a good bet: simulation with rbinom ----
+# See the problem 2c part of the instructions for this studio.
+#
+# Summary: Assume pheads = 0.6. Is it a good bet? Simulate the average payoff to decide.
+#
+# See  the test-answers file for the output of test calls to this function
+studio2_problem_2c = function(ntrials) {
+  cat("-----\n")
+  cat("2c. Simulated expected payoff.\n")
+  
+  # Arguments:
+  
+  ntrials = 100000
+  phead = 0.6
+  ntosses = 10
+  simulated_average_payoff = 0
+  payouts <- numeric(ntrials)
+  
+  # Do not change the above code.
+  # ********* YOUR CODE BELOW HERE ***********
+
+  for (trial in 1:ntrials){
+    rolls <- rbinom(ntosses,1,phead)
+    nheads <- sum(rolls[rolls==1])
+    payouts[trial] <- nheads^2-7*nheads #index trial of payouts is the payout of this trial
+    
+  }
+  
+  simulated_average_payoff = mean(payouts)
+  
+  
+  #This will print your simulated value
+  cat('Parameters:', 'ntosses =', ntosses, ', phead =', phead, ', ntrials =', ntrials, '\n')
+  cat("The simulated average payoff is", simulated_average_payoff, "\n")
+}
+
+
+
+
+
+
+
+
+
 studio2_problem_2a()
 studio2_problem_2b()
+studio2_problem_2c()
