@@ -121,14 +121,20 @@ studio2_problem_2c = function(ntrials) {
   # Do not change the above code.
   # ********* YOUR CODE BELOW HERE ***********
 
-  for (trial in 1:ntrials){
-    rolls <- rbinom(ntosses,1,phead)
-    nheads <- sum(rolls[rolls==1])
-    payouts[trial] <- nheads^2-7*nheads #index trial of payouts is the payout of this trial
+  #for (trial in 1:ntrials){
+  #  rolls <- rbinom(ntosses,1,phead)
+  #  nheads <- sum(rolls[rolls==1]) 
+  #  payouts[trial] <- nheads^2-7*nheads #index trial of payouts is the payout of this trial
     
-  }
+  #}
+  
+  trials = rbinom(ntrials, ntosses, phead)
+  payoffs = trials^2 - 7*trials
   
   simulated_average_payoff = mean(payouts)
+  
+  
+  
   
   
   #This will print your simulated value
